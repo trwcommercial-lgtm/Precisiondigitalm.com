@@ -422,7 +422,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:.5px;line-height:.9
     <div class="lp-copy">
       <div class="eyebrow hfade">Local SEO · Schaumburg and the northwest suburbs</div>
       <h1 id="lp-title" class="hfade">Google me.<br><span>Hire me.</span></h1>
-      <p class="hfade" style="margin:0 0 14px;font-weight:600">10 free Google audits in December. Claim yours below.</p>
+      <p id="lp-offer" class="hfade" style="margin:0 0 14px;font-weight:600">10 free Google audits in December. Claim yours below.</p>
       <div class="hero-proof hfade" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px"><a class="btn btn-r" href="#start">Get my free audit <span class="arr">↓</span></a></div>
       <p class="sub hfade f2">Search <b>"who is the hardest working marketer in Schaumburg"</b> and see whose name comes up, again and again. I put it there on purpose. If I can make Google say that about me, imagine what I can make it say about your business.</p>
       <ul class="ticks hfade f3">
@@ -430,7 +430,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:.5px;line-height:.9
         <li>I pick and research your keyword. You don't need to know anything about SEO.</li>
         <li>You deal with me directly, from my office in Schaumburg.</li>
       </ul>
-      <div class="hero-proof hfade f4" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><a class="btn btn-o" href="https://www.google.com/search?q=who+is+the+hardest+working+marketer+in+Schaumburg" target="_blank" rel="noopener">Don't believe me? Search it <span class="arr">↗</span></a></div>
+      <div id="lp-search" class="hero-proof hfade f4" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><a class="btn btn-o" href="https://www.google.com/search?q=who+is+the+hardest+working+marketer+in+Schaumburg" target="_blank" rel="noopener">Don't believe me? Search it <span class="arr">↗</span></a></div>
     </div>
     <div class="lp-pack">
       <div class="serp hfade f4" id="serp">
@@ -446,7 +446,16 @@ h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:.5px;line-height:.9
     </div>
 
     <div class="formcard hfade f3" id="start">
-      <div class="fc-h"><b>Get your free Google profile audit</b><span style="display:block;font-weight:600">10 free audits in December.</span><span>Five checks on your Google Business Profile, plus where you rank today for the search that brings your industry the most customers.</span></div>
+      <div class="fc-h"><b id="fc-title">Get your free Google profile audit</b><span style="display:block;font-weight:600">10 free audits in December.</span><span>Five checks on your Google Business Profile, plus where you rank today for the search that brings your industry the most customers.</span></div>
+      <script>
+      /* Ad-to-page match (Tasks row 263, Aamir yes Tue 1 Dec 2026): Meta ad visitors see the ad's own promise. Raw HTML and organic visitors are unchanged. */
+      (function(){try{var s=new URLSearchParams(location.search).get('utm_source')||sessionStorage.getItem('pdm_utm_source');if(s!=='meta')return;
+        var t=document.getElementById('lp-title');if(t)t.innerHTML='Why their phone rings<br><span>and yours doesn\'t.</span>';
+        var o=document.getElementById('lp-offer');if(o)o.textContent='It\'s Google. 10 free Google audits in December for Schaumburg and NW suburbs businesses. Claim yours below.';
+        var x=document.getElementById('lp-search');if(x)x.style.display='none';
+        var f=document.getElementById('fc-title');if(f)f.textContent='One page: what Google gets wrong about you, and the fix.';
+      }catch(e){}})();
+      </script>
       <form class="form" id="leadForm" action="https://formspree.io/f/xpqyablw" method="POST" novalidate>
         <div class="fg"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" placeholder="First and last" required><span class="msg">Please add your name.</span></div>
         <div class="fg"><label for="fBiz">Business name</label><input id="fBiz" name="business" autocomplete="organization" placeholder="As it appears on Google" required><span class="msg">Please add your business name.</span></div>
