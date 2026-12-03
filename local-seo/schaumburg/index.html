@@ -611,6 +611,9 @@ h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:.5px;line-height:.9
     var sends=[fetch(form.action,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(ok)];
     if(SOPHIA_LEAD_URL)sends.push(fetch(SOPHIA_LEAD_URL,{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'application/json'},keepalive:true}).then(ok));
     var left=sends.length,done=false;
+    /* Instant reply (Decisions row 94, Thu 3 Dec 2026): Aamir's approved 'Got it' email goes out from aamir@precisiondigitalm.com through his Apps Script.
+       Fire and forget: it never blocks or fails the form. Junk and non-owners (row 105) get nothing. */
+    var INSTANT_REPLY_URL='https://script.google.com/macros/s/AKfycbx6nEU8WBJiUCXmFt7Etdsf0MWVJ7TcESZr9eYE_FgD2t388uQiK-4LBwPqhitZ5tQ1dQ/exec';
     /* SOP Step 1.8: junk still reaches Aamir, but never counts as a Google Ads conversion. */
     function junk(d){var ph=(d.phone||'').replace(/\D/g,'').slice(-10),em=(d.email||'').toLowerCase(),nm=(d.name||'')+' '+(d.business||'');
       if((d._gotcha||'').trim())return true;
@@ -618,6 +621,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:.5px;line-height:.9
       if(/@(test|example|mailinator|asdf|fake|guerrillamail|yopmail)\./.test(em)||/^(test|asdf|qwer)/.test(em))return true;
       if(!/[a-z]{2}/i.test(d.name||'')||/^(test|asdf|qwer|xxx)/i.test(nm.trim()))return true;
       return false;}
+    try{if(INSTANT_REPLY_URL&&!junk(data))fetch(INSTANT_REPLY_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:data.name||'',business:data.business||'',email:data.email||'',_gotcha:data._gotcha||''})});}catch(x){}
     function win(){if(done)return;done=true;try{if(!junk(data))sessionStorage.setItem('pdm_lead_sent','1');sessionStorage.setItem('pdm_lead_name',(data.name||'').trim().split(' ')[0]);sessionStorage.setItem('pdm_lead_ec',JSON.stringify({e:(data.email||'').trim().toLowerCase(),p:(data.phone||'').replace(/\D/g,'')}));}catch(x){}location.href='/local-seo/thanks/';}
     function lose(){if(--left>0||done)return;btn.disabled=false;btn.firstChild.textContent='Try again ';alert('Something went wrong sending your request. Please text (630) 246-1901 or email Aamir@precisiondigitalm.com.');}
     sends.forEach(function(p){p.then(win,lose);});
