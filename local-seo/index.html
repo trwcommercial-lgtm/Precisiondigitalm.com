@@ -471,6 +471,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:.5px;line-height:.9
         </div>
         <div class="fg"><label for="fCity">City</label><input id="fCity" name="city" autocomplete="address-level2" placeholder="e.g. Schaumburg" required><span class="msg">Please add your city.</span></div>
         <div class="fg"><label for="fOwner">Do you own or run a local business?</label><select id="fOwner" name="owns_business" required><option value="">Select one</option><option>Yes, I own it</option><option>Yes, I run or manage it</option><option>No</option></select><span class="msg">Please pick one.</span></div>
+        <div class="fg"><label for="fWhen">When do you want more calls?</label><select id="fWhen" name="timeline" required><option value="">Select one</option><option>This month</option><option>In the next 3 months</option><option>Just looking for now</option></select><span class="msg">Please pick one.</span></div>
         <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="_subject" value="New Local SEO lead (Google Ads landing page)">
         <input type="hidden" name="source" value="local-seo landing page">
@@ -657,7 +658,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:.5px;line-height:.9
       if(!/[a-z]{2}/i.test(d.name||'')||/^(test|asdf|qwer|xxx)/i.test(nm.trim()))return true;
       return false;}
     try{if(INSTANT_REPLY_URL&&!junk(data))fetch(INSTANT_REPLY_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:data.name||'',business:data.business||'',email:data.email||'',_gotcha:data._gotcha||''})});}catch(x){}
-    function win(){if(done)return;done=true;try{if(!junk(data))sessionStorage.setItem('pdm_lead_sent','1');sessionStorage.setItem('pdm_lead_name',(data.name||'').trim().split(' ')[0]);sessionStorage.setItem('pdm_lead_ec',JSON.stringify({e:(data.email||'').trim().toLowerCase(),p:(data.phone||'').replace(/\D/g,'')}));sessionStorage.setItem('pdm_lead_eid',data.event_id||'');}catch(x){}location.href='/local-seo/thanks/';}
+    function win(){if(done)return;done=true;try{if(!junk(data))sessionStorage.setItem('pdm_lead_sent','1');sessionStorage.setItem('pdm_lead_name',(data.name||'').trim().split(' ')[0]);sessionStorage.setItem('pdm_lead_ec',JSON.stringify({e:(data.email||'').trim().toLowerCase(),p:(data.phone||'').replace(/\D/g,'')}));sessionStorage.setItem('pdm_lead_eid',data.event_id||'');sessionStorage.setItem('pdm_lead_tl',data.timeline||'');}catch(x){}location.href='/local-seo/thanks/';}
     function lose(){if(--left>0||done)return;btn.disabled=false;btn.firstChild.textContent='Try again ';alert('Something went wrong sending your request. Please text (630) 246-1901 or email Aamir@precisiondigitalm.com.');}
     sends.forEach(function(p){p.then(win,lose);});
   });
