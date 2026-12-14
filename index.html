@@ -165,35 +165,25 @@ h2.eyebrow > span{white-space:nowrap}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 
-/* ---------- machine (sticky) ---------- */
-.machine{position:relative;height:340vh;z-index:2}
-.machine-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;padding:40px 0 60px}
-.machine-grid{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:40px;width:100%;align-items:center}
-.m-steps{display:flex;flex-direction:column;gap:0;margin-top:38px;border-top:1px solid var(--line)}
-.m-step{display:grid;grid-template-columns:54px 1fr;gap:6px 16px;padding:20px 0;border-bottom:1px solid var(--line);text-align:left}
-.m-step strong{color:rgba(255,255,255,.5);transition:color .5s var(--ease)}
-.m-step.on strong{color:#fff}
-.m-step .n{font-family:var(--mono);font-size:12px;color:var(--grey);padding-top:8px;grid-row:span 2}
-.m-step.on .n{color:var(--red-br)}
-.m-step strong{font-family:var(--h);font-weight:400;font-size:40px;line-height:1}
-.m-step small{font-size:15px;color:var(--grey-l);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
-.m-step.on small{max-height:120px}
-.m-panel{justify-self:end;align-self:end;width:340px;border:1px solid var(--line-2);background:rgba(4,8,15,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin-bottom:24px}
-.m-panel-h{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey)}
-.m-panel-h b{color:var(--red-br);font-weight:600}
-.m-panel-b{padding:18px 16px}
-.m-tag{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--red-br);text-transform:uppercase}
-.m-title{font-family:var(--h);font-size:34px;line-height:1;margin:8px 0 14px}
-.m-list{list-style:none;display:flex;flex-direction:column;gap:9px}
-.m-list li{display:flex;gap:10px;font-size:14px;color:var(--grey-l);line-height:1.5}
-.m-list li::before{content:'';width:6px;height:6px;margin-top:7px;flex-shrink:0;background:var(--red-br);transform:rotate(45deg)}
-.m-meter{margin-top:18px;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--grey);text-transform:uppercase}
-.m-meter div{flex:1;height:3px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
-.m-meter i{position:absolute;inset:0;background:linear-gradient(90deg,#7a8daa,var(--red-br));transform-origin:left;transform:scaleX(.08);transition:transform .9s var(--ease)}
-.m-note{display:block;margin-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:1.5px;color:var(--grey);text-transform:uppercase}
-.m-rail{position:absolute;left:var(--gut);bottom:34px;right:var(--gut);display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--grey);text-transform:uppercase;z-index:3}
-.m-rail div{flex:1;height:1px;background:var(--line-2);position:relative}
-.m-rail div i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--red-br);transform-origin:left;transform:scaleX(0)}
+/* ---------- proof strip (video reviews) ---------- */
+.proof{padding:70px 0 30px}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px}
+.proof-card{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}
+.tv-play{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:12px;overflow:hidden;border:1px solid var(--line-2);background:#000;padding:0;cursor:pointer}
+.tv-play img{width:100%;height:100%;object-fit:cover;display:block}
+.tv-play iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.proof-card .who{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey)}
+.proof-card .res{font-family:var(--h);font-size:40px;line-height:1;margin:10px 0 12px}
+.proof-card .res span{color:var(--red-br)}
+.proof-card blockquote{margin:0;padding-left:14px;border-left:2px solid var(--red-br);color:var(--grey-l);font-style:italic;font-size:15px;line-height:1.6}
+.proof-card .yt{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--grey-l)}
+.proof-all{margin-top:34px}
+/* ---------- machine (static, 3 lines) ---------- */
+.m-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:26px;border-top:1px solid var(--line);padding-top:24px}
+.m-step{display:grid;grid-template-columns:40px 1fr;gap:6px 12px}
+.m-step .n{font-family:var(--mono);font-size:12px;color:var(--red-br);padding-top:6px;grid-row:span 2}
+.m-step strong{font-family:var(--h);font-weight:400;font-size:32px;line-height:1;color:#fff}
+.m-step small{font-size:15px;color:var(--grey-l);line-height:1.6}
 
 /* ---------- results ---------- */
 .res-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:72vh;padding:24px 0}
@@ -385,16 +375,12 @@ a.chip{text-decoration:none;display:inline-block}
   .hstat > span{font-size:10px;letter-spacing:1px}
   .acts{margin-bottom:44px}
   .acts .btn{flex:1 1 100%;justify-content:center}
-  .machine{height:330vh}
-  .machine-grid{grid-template-columns:1fr}
-  .machine-pin{align-items:flex-end;padding-bottom:70px}
-  .machine-head .h2{font-size:52px}
-  .machine-head .lede{display:none}
-  .m-steps{margin-top:18px}
-  .m-step{padding:14px 0;background:linear-gradient(90deg,rgba(4,8,15,.75),rgba(4,8,15,.3))}
-  .m-step strong{font-size:30px}
-  .m-step small{font-size:14px}
-  .m-panel{display:none}
+  .proof{padding:50px 0 10px}
+  .proof-grid{grid-template-columns:1fr;gap:34px}
+  .proof-card{grid-template-columns:140px 1fr;gap:18px;align-items:start}
+  .proof-card .res{font-size:30px}
+  .m-steps{grid-template-columns:1fr;gap:18px}
+  .m-step strong{font-size:28px}
   .res-row,.res-row.flip{grid-template-columns:1fr;min-height:0;padding:0 0 26vh}
   .res-row.flip .res-card{grid-column:1}
   .res-row:last-of-type{padding-bottom:40px}
@@ -502,7 +488,7 @@ a.chip{text-decoration:none;display:inline-block}
     <p class="hero-sub hero-fade f2">Precision Digital Marketing runs Google Ads, Meta Ads, <a href="/services/local-seo/#start" style="color:#fff;text-decoration:underline;text-decoration-color:var(--red-br);text-underline-offset:3px">local SEO</a> and booking automation for businesses in Schaumburg and the Chicago suburbs. Stop paying for traffic that never becomes revenue. We connect <b>Google and Meta advertising</b>, <b>conversion-focused websites</b>, and <b>fast automated follow-up</b> into one system that turns attention into paying customers.</p>
     <div class="acts hero-fade f3">
       <a class="btn btn-r magnet" href="https://calendly.com/trwcommercial/marketing-consultation" target="_blank" rel="noopener">Book my free strategy call <span class="arr">↗</span></a>
-      <a class="btn btn-o magnet" href="#machine">See the machine <span class="arr">↓</span></a>
+      <a class="btn btn-o magnet" href="#proof">Watch client reviews <span class="arr">↓</span></a>
     </div>
     <div class="hstats hero-fade f4">
       <div class="hstat"><b data-count="34">34</b><span>New clients · 14 days</span></div>
@@ -518,33 +504,33 @@ a.chip{text-decoration:none;display:inline-block}
   </div>
 </section>
 
-<!-- MACHINE -->
-<section class="machine" id="machine" aria-labelledby="machine-title">
-  <div class="machine-pin">
-    <div class="con" style="width:100%">
-      <div class="machine-grid">
-        <div class="machine-head">
-          <h2 class="eyebrow" id="machine-title">Advertising Agency: Google Ads, Meta Ads and Website Design <span aria-hidden="true">/ 001</span></h2>
-          <p class="hd h2" id="machine-tag">Attention.<br><span class="r">Action.</span> <em>Customers.</em></p>
-          <div class="m-steps" role="tablist" aria-label="Growth machine stages">
-            <button class="m-step on" data-stage="0" role="tab" aria-selected="true"><span class="n">01</span><strong>Make them look.</strong><small>Google and Meta Ads aimed at people likely to buy, not people likely to click.</small></button>
-            <button class="m-step" data-stage="1" role="tab" aria-selected="false"><span class="n">02</span><strong>Make them act.</strong><small>A clear website and offer that move visitors to call, book, or buy.</small></button>
-            <button class="m-step" data-stage="2" role="tab" aria-selected="false"><span class="n">03</span><strong>Make them customers.</strong><small>Fast follow-up and frictionless booking close the deal before interest goes cold.</small></button>
-          </div>
-        </div>
-        <aside class="m-panel" aria-live="polite">
-          <div class="m-panel-h"><span>Stage readout</span><b id="mStageNo">01 / 03</b></div>
-          <div class="m-panel-b">
-            <span class="m-tag" id="mTag">Capture attention</span>
-            <div class="m-title" id="mTitle">Reach people ready to buy.</div>
-            <ul class="m-list" id="mList"></ul>
-            <div class="m-meter"><span>Attention</span><div><i id="mMeter"></i></div><span>Paid client</span></div>
-            <span class="m-note">Interactive concept · not a live sales report</span>
-          </div>
-        </aside>
-      </div>
+<!-- PROOF: video reviews (click to play, nothing loads before a click) -->
+<section class="sec proof" id="proof" aria-labelledby="proof-title">
+  <div class="con">
+    <h2 class="eyebrow" id="proof-title">Precision Digital Marketing reviews from real clients</h2>
+    <div class="proof-grid">
+      <article class="proof-card">
+        <button class="tv-play" type="button" data-yt="UUZHNVO0N5k" aria-label="Play Karl Graham's video review"><img src="/testimonials/cover-karl-graham-villa-fernando.jpg" alt="Video cover: Karl Graham, owner of Villa Fernando in Ocho Rios, Jamaica, with the result 51 inquiries in under 24 hours. Play the video review." width="720" height="1280" loading="lazy" decoding="async"></button>
+        <div><div class="who">Karl Graham · Villa Fernando · Ocho Rios, Jamaica</div><p class="res"><span>51 inquiries</span> in under 24 hours.</p><blockquote>Working with Aamir has helped us to develop the systems that we need to operate successfully and efficiently.</blockquote><a class="yt" href="https://www.youtube.com/shorts/UUZHNVO0N5k" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+      </article>
+      <article class="proof-card">
+        <button class="tv-play" type="button" data-yt="cNSievagHZ4" aria-label="Play Myles Barrett's video review"><img src="/testimonials/cover-myles-barrett-barrett4seasons.jpg" alt="Video cover: Myles Barrett of Barrett4Seasons in Elk Grove Village, Illinois, with his result, cost per lead down to one seventh of what he paid before. Play the video review." width="720" height="1280" loading="lazy" decoding="async"></button>
+        <div><div class="who">Myles Barrett · Barrett4Seasons · Elk Grove Village, IL</div><p class="res">Cost per lead down to <span>1/7.</span></p><blockquote>I'm now paying 1/7 of my original price per lead.</blockquote><a class="yt" href="https://www.youtube.com/shorts/cNSievagHZ4" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+      </article>
     </div>
-    <div class="m-rail" aria-hidden="true"><span>Attention</span><div><i id="mRail"></i></div><span>Customer</span></div>
+    <div class="proof-all"><a class="btn btn-o" href="/testimonials/">See all 6 client reviews <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<!-- MACHINE (static) -->
+<section class="sec" id="machine" aria-labelledby="machine-title" style="padding-top:50px;padding-bottom:40px">
+  <div class="con">
+    <h2 class="eyebrow" id="machine-title">Advertising Agency: Google Ads, Meta Ads and Website Design <span aria-hidden="true">/ 001</span></h2>
+    <ol class="m-steps">
+      <li class="m-step"><span class="n">01</span><strong>Make them look.</strong><small>Google and Meta Ads aimed at people likely to buy, not people likely to click.</small></li>
+      <li class="m-step"><span class="n">02</span><strong>Make them act.</strong><small>A clear website and offer that move visitors to call, book, or buy.</small></li>
+      <li class="m-step"><span class="n">03</span><strong>Make them customers.</strong><small>Fast follow-up and frictionless booking close the deal before interest goes cold.</small></li>
+    </ol>
   </div>
 </section>
 
@@ -826,31 +812,11 @@ a.chip{text-decoration:none;display:inline-block}
     });
   }
 
-  /* ---------- machine (sticky stages) ---------- */
-  var STAGES=[
-    {tag:'Capture attention',title:'Reach people ready to buy.',list:['Search ads on buyer-intent keywords','Meta audiences modeled on your best customers','Creative tested and refined'],meter:.18,scene:'cloud'},
-    {tag:'Drive action',title:'Turn visits into inquiries.',list:['One offer and one action per page','Fast, mobile-first pages','Booking and deposits built in'],meter:.58,scene:'funnel'},
-    {tag:'Close the sale',title:'Convert interest into revenue.',list:['Instant text and email follow-up','Automated reminders that cut no-shows','Every lead tracked to revenue'],meter:1,scene:'core'}
-  ];
-  var machine=document.getElementById('machine'), steps=machine.querySelectorAll('.m-step');
-  var mTag=document.getElementById('mTag'), mTitle=document.getElementById('mTitle'), mList=document.getElementById('mList'), mMeter=document.getElementById('mMeter'), mRail=document.getElementById('mRail'), mNo=document.getElementById('mStageNo');
-  var curStage=-1;
-  function setStage(i){
-    if(i===curStage)return; curStage=i; var s=STAGES[i];
-    steps.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i?'true':'false');});
-    mTag.textContent=s.tag; mTitle.textContent=s.title; mNo.textContent='0'+(i+1)+' / 03';
-    mList.innerHTML=s.list.map(function(t){return '<li>'+t+'</li>';}).join('');
-    mMeter.style.transform='scaleX('+s.meter+')';
-    machine.setAttribute('data-scene',s.scene);
-  }
-  setStage(0);
-  function machineProgress(){
-    var r=machine.getBoundingClientRect(), span=r.height-window.innerHeight;
-    return Math.max(0,Math.min(1,-r.top/span));
-  }
-  steps.forEach(function(b){b.addEventListener('click',function(){
-    var i=+b.getAttribute('data-stage'); var top=machine.getBoundingClientRect().top+window.scrollY; var span=machine.offsetHeight-window.innerHeight;
-    window.scrollTo({top:top+span*((i+.5)/3),behavior:reduce?'auto':'smooth'});
+  /* ---------- video reviews: load the player only on click ---------- */
+  document.querySelectorAll('.tv-play').forEach(function(b){b.addEventListener('click',function(){
+    if(b.querySelector('iframe'))return; var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&rel=0';
+    f.title=b.getAttribute('aria-label'); f.allow='autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen=true; b.appendChild(f);
   });});
 
   /* ---------- scene detection (shared with 3D) ---------- */
@@ -864,9 +830,6 @@ a.chip{text-decoration:none;display:inline-block}
     var y=window.scrollY; nav.classList.toggle('scrolled',y>30);
     if(!mob.classList.contains('open')){if(y>140&&y>lastY+4)nav.classList.add('hide');else if(y<lastY-4||y<=140)nav.classList.remove('hide');}
     lastY=y;
-    var p=machineProgress(); mRail.style.transform='scaleX('+p+')';
-    var rm=machine.getBoundingClientRect();
-    if(rm.top<window.innerHeight*.5 && rm.bottom>window.innerHeight*.5){setStage(Math.min(2,Math.floor(p*3)));}
     var mid=window.innerHeight*.5, best=null;
     for(var i=0;i<sceneEls.length;i++){var r=sceneEls[i].getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid){best=sceneEls[i];}}
     if(best) window.PDM.scene=best.getAttribute('data-scene');
