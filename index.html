@@ -178,7 +178,10 @@ h2.eyebrow > span{white-space:nowrap}
 .proof-card blockquote{margin:0;padding-left:14px;border-left:2px solid var(--red-br);color:var(--grey-l);font-style:italic;font-size:15px;line-height:1.6}
 .proof-card .yt{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--grey-l)}
 .proof-all{margin-top:34px}
-/* ---------- machine (static, 3 lines) ---------- */
+.offer-line{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey-l);margin:-34px 0 40px}
+.proof-all{display:flex;flex-wrap:wrap;gap:14px}
+.sec-cta{margin-top:44px}
+/* ---------- machine (static, 3 lines, gentle reveal) ---------- */
 .m-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:26px;border-top:1px solid var(--line);padding-top:24px}
 .m-step{display:grid;grid-template-columns:40px 1fr;gap:6px 12px}
 .m-step .n{font-family:var(--mono);font-size:12px;color:var(--red-br);padding-top:6px;grid-row:span 2}
@@ -468,13 +471,13 @@ a.chip{text-decoration:none;display:inline-block}
     <nav class="nav-links" aria-label="Primary">
       <a class="on" href="/">Home</a><a href="/services/">Services</a><a href="/about/">About</a><a href="/portfolio/">Results</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a>
     </nav>
-    <a class="btn btn-r nav-cta" href="https://calendly.com/trwcommercial/marketing-consultation" target="_blank" rel="noopener">Free Consultation <span class="arr">↗</span></a>
+    <a class="btn btn-r nav-cta" href="/services/local-seo/#start">Free Audit <span class="arr">→</span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
   </div>
 </header>
 <div class="mob" id="mob">
   <a href="/">Home</a><a href="/services/">Services</a><a href="/about/">About</a><a href="/portfolio/">Results</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a>
-  <a class="btn btn-r" href="https://calendly.com/trwcommercial/marketing-consultation" target="_blank" rel="noopener">Book Free Consultation <span class="arr">↗</span></a>
+  <a class="btn btn-r" href="/services/local-seo/#start">Get my free audit <span class="arr">→</span></a>
 </div>
 
 <main id="main">
@@ -487,9 +490,11 @@ a.chip{text-decoration:none;display:inline-block}
     <p class="hd hero-title" id="hero-title"><span class="line"><span>More clients.</span></span><span class="line"><span>Less ad spend.</span></span></p>
     <p class="hero-sub hero-fade f2">Precision Digital Marketing runs Google Ads, Meta Ads, <a href="/services/local-seo/#start" style="color:#fff;text-decoration:underline;text-decoration-color:var(--red-br);text-underline-offset:3px">local SEO</a> and booking automation for businesses in Schaumburg and the Chicago suburbs. Stop paying for traffic that never becomes revenue. We connect <b>Google and Meta advertising</b>, <b>conversion-focused websites</b>, and <b>fast automated follow-up</b> into one system that turns attention into paying customers.</p>
     <div class="acts hero-fade f3">
-      <a class="btn btn-r magnet" href="https://calendly.com/trwcommercial/marketing-consultation" target="_blank" rel="noopener">Book my free strategy call <span class="arr">↗</span></a>
+      <a class="btn btn-r magnet" href="/services/local-seo/#start">Get my free audit <span class="arr">→</span></a>
       <a class="btn btn-o magnet" href="#proof">Watch client reviews <span class="arr">↓</span></a>
     </div>
+    <!-- OFFER LINE: the one place the monthly offer is named. Swap on Thursday 31 December 2026 evening to: 10 free Google audits in January -->
+    <p class="offer-line hero-fade f3" id="offer-line">10 free audits in December · no obligation</p>
     <div class="hstats hero-fade f4">
       <div class="hstat"><b data-count="34">34</b><span>New clients · 14 days</span></div>
       <div class="hstat"><b data-count="51">51</b><span>Inquiries · under 24 hrs</span></div>
@@ -501,6 +506,39 @@ a.chip{text-decoration:none;display:inline-block}
     <div class="hud-row" data-route="0"><i></i><span>Schaumburg, IL</span><em>Home</em></div>
     <div class="hud-row" data-route="1"><i></i><span>Chicago suburbs</span><em>Local</em></div>
     <div class="hud-row" data-route="2"><i></i><span>Caribbean &amp; beyond</span><em>Global</em></div>
+  </div>
+</section>
+
+<!-- SEO -->
+<section class="sec" id="why" data-scene="wave" aria-labelledby="seo-title">
+  <div class="con seo">
+    <div>
+      <h2 class="eyebrow reveal" id="seo-title">Conversion Rate Optimization <span aria-hidden="true">/ 001</span></h2>
+      <p class="hd h2 reveal d1" id="seo-tag" style="font-size:clamp(46px,5.6vw,84px)">Your ads aren't the whole problem. <span class="r">Your conversion path might be.</span></p>
+      <div class="leaks reveal d2">
+        <div class="leak"><i>01</i>Confusing website</div>
+        <div class="leak"><i>02</i>Weak offer</div>
+        <div class="leak"><i>03</i>Slow response</div>
+        <div class="leak"><i>04</i>No follow-up</div>
+      </div>
+    </div>
+    <div class="seo-copy reveal d2">
+      <p>Running Google Ads or Facebook and Instagram ads but not getting enough customers? The problem may be what happens <strong>after</strong> someone clicks. A confusing website, weak offer, slow response, or missed follow-up can turn paid attention into wasted budget.</p>
+      <p>Precision Digital Marketing is a <strong><a href="/schaumburg-digital-marketing/">digital marketing agency serving Schaumburg, Illinois</a> and the Chicago suburbs</strong>. We combine <a href="/services/">Google Ads management, Meta advertising, conversion-focused website design, and marketing automation</a> to improve the full customer journey, from first impression to booked conversation and sale.</p>
+      <p>Our approach is built around meaningful outcomes: <strong>customer acquisition, conversion rate, and return on ad spend</strong>, not vanity metrics. Explore our <a href="/portfolio/">client results</a> or <a href="/contact/">contact our team</a> to talk through your current marketing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MACHINE (static) -->
+<section class="sec" id="machine" aria-labelledby="machine-title" style="padding-top:50px;padding-bottom:40px">
+  <div class="con">
+    <h2 class="eyebrow" id="machine-title">Advertising Agency: Google Ads, Meta Ads and Website Design <span aria-hidden="true">/ 002</span></h2>
+    <ol class="m-steps">
+      <li class="m-step reveal"><span class="n">01</span><strong>Make them look.</strong><small>Google and Meta Ads aimed at people likely to buy, not people likely to click.</small></li>
+      <li class="m-step reveal d1"><span class="n">02</span><strong>Make them act.</strong><small>A clear website and offer that move visitors to call, book, or buy.</small></li>
+      <li class="m-step reveal d2"><span class="n">03</span><strong>Make them customers.</strong><small>Fast follow-up and frictionless booking close the deal before interest goes cold.</small></li>
+    </ol>
   </div>
 </section>
 
@@ -518,19 +556,7 @@ a.chip{text-decoration:none;display:inline-block}
         <div><div class="who">Myles Barrett · Barrett4Seasons · Elk Grove Village, IL</div><p class="res">Cost per lead down to <span>1/7.</span></p><blockquote>I'm now paying 1/7 of my original price per lead.</blockquote><a class="yt" href="https://www.youtube.com/shorts/cNSievagHZ4" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
       </article>
     </div>
-    <div class="proof-all"><a class="btn btn-o" href="/testimonials/">See all 6 client reviews <span class="arr">→</span></a></div>
-  </div>
-</section>
-
-<!-- MACHINE (static) -->
-<section class="sec" id="machine" aria-labelledby="machine-title" style="padding-top:50px;padding-bottom:40px">
-  <div class="con">
-    <h2 class="eyebrow" id="machine-title">Advertising Agency: Google Ads, Meta Ads and Website Design <span aria-hidden="true">/ 001</span></h2>
-    <ol class="m-steps">
-      <li class="m-step"><span class="n">01</span><strong>Make them look.</strong><small>Google and Meta Ads aimed at people likely to buy, not people likely to click.</small></li>
-      <li class="m-step"><span class="n">02</span><strong>Make them act.</strong><small>A clear website and offer that move visitors to call, book, or buy.</small></li>
-      <li class="m-step"><span class="n">03</span><strong>Make them customers.</strong><small>Fast follow-up and frictionless booking close the deal before interest goes cold.</small></li>
-    </ol>
+    <div class="proof-all"><a class="btn btn-r magnet" href="/services/local-seo/#start">Get the same audit they got <span class="arr">→</span></a><a class="btn btn-o" href="/testimonials/">See all 6 client reviews <span class="arr">→</span></a></div>
   </div>
 </section>
 
@@ -538,7 +564,7 @@ a.chip{text-decoration:none;display:inline-block}
 <section class="sec" id="results" aria-labelledby="results-title" style="padding-bottom:60px">
   <div class="con">
     <div class="split" data-scene="core-dim">
-      <div><h2 class="eyebrow reveal" id="results-title">Marketing Agency Client Results <span aria-hidden="true">/ 002</span></h2><p class="hd h2 reveal d1" id="results-tag">Results that<br><span class="r">matter.</span></p></div>
+      <div><h2 class="eyebrow reveal" id="results-title">Marketing Agency Client Results <span aria-hidden="true">/ 003</span></h2><p class="hd h2 reveal d1" id="results-tag">Results that<br><span class="r">matter.</span></p></div>
       <p class="lede reveal d2">Clicks and impressions don't pay your bills. We judge every campaign by customers acquired, conversion quality, and what happens after the click. The same playbook we run for local businesses has proven itself in competitive markets far from home.</p>
     </div>
     <div class="res-row" data-scene="num34">
@@ -563,11 +589,29 @@ a.chip{text-decoration:none;display:inline-block}
   </div>
 </section>
 
+<!-- PROCESS -->
+<section class="sec" id="process" data-scene="wave" aria-labelledby="proc-title" style="padding-top:60px">
+  <div class="con">
+    <div class="split">
+      <div><h2 class="eyebrow reveal" id="proc-title">How Our Marketing Agency Works <span aria-hidden="true">/ 004</span></h2><p class="hd h2 reveal d1" id="proc-tag">Four moves.<br><span class="r">Zero guesswork.</span></p></div>
+      <p class="lede reveal d2">A clear path from first call to a system that books customers while you work.</p>
+    </div>
+    <div class="proc" id="proc">
+      <div class="proc-line" aria-hidden="true"></div>
+      <div class="p-step reveal"><span class="wk">Step 01</span><h3>Audit</h3><p>We map your ads, site, offer, and follow-up, then pinpoint exactly where leads and budget are leaking.</p></div>
+      <div class="p-step reveal d1"><span class="wk">Step 02</span><h3>Build</h3><p>Landing pages, booking flows, and automations built around one clear offer and one clear action.</p></div>
+      <div class="p-step reveal d2"><span class="wk">Step 03</span><h3>Launch</h3><p>Google and Meta campaigns go live with tracking on every step, from click to booked customer.</p></div>
+      <div class="p-step reveal d3"><span class="wk">Step 04</span><h3>Scale</h3><p>We cut what doesn't convert, double down on what does, and report in customers, not clicks.</p></div>
+    </div>
+    <div class="sec-cta reveal"><a class="btn btn-r magnet" href="/services/local-seo/#start">Start with step 01: get my free audit <span class="arr">→</span></a></div>
+  </div>
+</section>
+
 <!-- CALCULATOR -->
 <section class="sec" id="leak" data-scene="drain" aria-labelledby="leak-title">
   <div class="con">
     <div class="split">
-      <div><h2 class="eyebrow reveal" id="leak-title">Free Ad Budget Calculator <span aria-hidden="true">/ 003</span></h2><p class="hd h2 reveal d1" id="leak-tag">What is your<br>funnel <span class="r">leaking?</span></p></div>
+      <div><h2 class="eyebrow reveal" id="leak-title">Free Ad Budget Calculator <span aria-hidden="true">/ 005</span></h2><p class="hd h2 reveal d1" id="leak-tag">What is your<br>funnel <span class="r">leaking?</span></p></div>
       <p class="lede reveal d2">Pick your industry and your monthly budget. See what the average business gets running ads on its own, and what a tuned system can do with the same money.</p>
     </div>
     <div class="calc reveal" id="calc">
@@ -582,7 +626,7 @@ a.chip{text-decoration:none;display:inline-block}
         <div class="vs" id="vs"></div>
         <div class="calc-big"><b id="rMore">0</b><em id="rMoreSub"></em></div>
         <p class="calc-fine">"Doing it yourself" uses 2026 industry averages for cost per click and conversion rate from LocalIQ's search advertising benchmarks, plus a typical lead to customer rate for each industry. "With PDM" is an estimate that assumes 15% lower cost per click from better targeting, 1.6x more leads per click from conversion-focused pages, and 1.35x more leads closed from instant follow-up. Results vary by market and offer and are not guaranteed.</p>
-        <div class="calc-cta"><a class="btn btn-r magnet" href="https://calendly.com/trwcommercial/marketing-consultation" target="_blank" rel="noopener">Get my real numbers <span class="arr">↗</span></a></div>
+        <div class="calc-cta"><a class="btn btn-r magnet" href="/services/local-seo/#start">Get my real numbers in a free audit <span class="arr">→</span></a></div>
       </div>
     </div>
   </div>
@@ -592,7 +636,7 @@ a.chip{text-decoration:none;display:inline-block}
 <section class="sec" id="services" data-scene="network" aria-labelledby="svc-title">
   <div class="con">
     <div class="split">
-      <div><h2 class="eyebrow reveal" id="svc-title">Internet Marketing Services: Local SEO, Ads, Pages and Booking <span aria-hidden="true">/ 004</span></h2><p class="hd h2 reveal d1" id="svc-tag">Every piece.<br><span class="r">Connected.</span></p></div>
+      <div><h2 class="eyebrow reveal" id="svc-title">Internet Marketing Services: Local SEO, Ads, Pages and Booking <span aria-hidden="true">/ 006</span></h2><p class="hd h2 reveal d1" id="svc-tag">Every piece.<br><span class="r">Connected.</span></p></div>
       <p class="lede reveal d2">One customer acquisition system instead of three vendors who never talk. Ads feed the site, the site feeds the follow-up, and every lead is tracked to revenue.</p>
     </div>
     <div class="svc reveal">
@@ -629,44 +673,6 @@ a.chip{text-decoration:none;display:inline-block}
     <div class="niche reveal d1">
       <span class="niche-l">Proven in</span>
       <span class="chip">Villas &amp; vacation rentals</span><span class="chip">Boutique hospitality</span><span class="chip">Concierge services</span><span class="chip">Multi-location fitness</span>
-    </div>
-  </div>
-</section>
-
-<!-- SEO -->
-<section class="sec" id="why" data-scene="wave" aria-labelledby="seo-title">
-  <div class="con seo">
-    <div>
-      <h2 class="eyebrow reveal" id="seo-title">Conversion Rate Optimization <span aria-hidden="true">/ 005</span></h2>
-      <p class="hd h2 reveal d1" id="seo-tag" style="font-size:clamp(46px,5.6vw,84px)">Your ads aren't the whole problem. <span class="r">Your conversion path might be.</span></p>
-      <div class="leaks reveal d2">
-        <div class="leak"><i>01</i>Confusing website</div>
-        <div class="leak"><i>02</i>Weak offer</div>
-        <div class="leak"><i>03</i>Slow response</div>
-        <div class="leak"><i>04</i>No follow-up</div>
-      </div>
-    </div>
-    <div class="seo-copy reveal d2">
-      <p>Running Google Ads or Facebook and Instagram ads but not getting enough customers? The problem may be what happens <strong>after</strong> someone clicks. A confusing website, weak offer, slow response, or missed follow-up can turn paid attention into wasted budget.</p>
-      <p>Precision Digital Marketing is a <strong><a href="/schaumburg-digital-marketing/">digital marketing agency serving Schaumburg, Illinois</a> and the Chicago suburbs</strong>. We combine <a href="/services/">Google Ads management, Meta advertising, conversion-focused website design, and marketing automation</a> to improve the full customer journey, from first impression to booked conversation and sale.</p>
-      <p>Our approach is built around meaningful outcomes: <strong>customer acquisition, conversion rate, and return on ad spend</strong>, not vanity metrics. Explore our <a href="/portfolio/">client results</a> or <a href="/contact/">contact our team</a> to talk through your current marketing.</p>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="sec" id="process" data-scene="wave" aria-labelledby="proc-title" style="padding-top:60px">
-  <div class="con">
-    <div class="split">
-      <div><h2 class="eyebrow reveal" id="proc-title">How Our Marketing Agency Works <span aria-hidden="true">/ 006</span></h2><p class="hd h2 reveal d1" id="proc-tag">Four moves.<br><span class="r">Zero guesswork.</span></p></div>
-      <p class="lede reveal d2">A clear path from first call to a system that books customers while you work.</p>
-    </div>
-    <div class="proc" id="proc">
-      <div class="proc-line" aria-hidden="true"></div>
-      <div class="p-step reveal"><span class="wk">Step 01</span><h3>Audit</h3><p>We map your ads, site, offer, and follow-up, then pinpoint exactly where leads and budget are leaking.</p></div>
-      <div class="p-step reveal d1"><span class="wk">Step 02</span><h3>Build</h3><p>Landing pages, booking flows, and automations built around one clear offer and one clear action.</p></div>
-      <div class="p-step reveal d2"><span class="wk">Step 03</span><h3>Launch</h3><p>Google and Meta campaigns go live with tracking on every step, from click to booked customer.</p></div>
-      <div class="p-step reveal d3"><span class="wk">Step 04</span><h3>Scale</h3><p>We cut what doesn't convert, double down on what does, and report in customers, not clicks.</p></div>
     </div>
   </div>
 </section>
@@ -736,7 +742,7 @@ a.chip{text-decoration:none;display:inline-block}
     <h2 class="eyebrow reveal" id="final-title" style="justify-content:center">Free Audit From Your Schaumburg Marketing Consultant <span aria-hidden="true">/ 008</span></h2>
     <p class="hd final-title reveal d1" id="final-tag">Stop paying<br>for <em>empty</em> clicks.</p>
     <p class="reveal d2">Let's find where your advertising budget is leaking and turn more of the traffic you already pay for into paying customers. Book a free consultation.</p>
-    <div class="reveal d3"><a class="btn btn-r magnet" href="https://calendly.com/trwcommercial/marketing-consultation" target="_blank" rel="noopener">Book my free consultation <span class="arr">↗</span></a></div>
+    <div class="reveal d3"><a class="btn btn-r magnet" href="/services/local-seo/#start">Get my free audit <span class="arr">→</span></a></div>
     <div class="finale-meta reveal d3"><a href="sms:6302461901">(630) 246-1901</a><a href="mailto:Aamir@precisiondigitalm.com">Aamir@precisiondigitalm.com</a><span>Schaumburg · Chicago suburbs · Beyond</span></div>
   </div>
 </section>
