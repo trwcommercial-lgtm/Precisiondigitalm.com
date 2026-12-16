@@ -1194,7 +1194,7 @@ a.chip{text-decoration:none;display:inline-block}
       S=SLOT[cur];PREP[cur](t);var C=CONF[cur],fn=SHAPE[cur],want=count(cur),from=act;
       act=want>act?Math.min(want,act+Math.ceil(N*dt*1.6)):Math.max(want,act-Math.ceil(N*dt*1.6));
       size1+=(C.s-size1)*(1-Math.pow(.05,dt));
-      var lock=settle*settle*settle,fk=dt*60,dim=.3+.7*settle;
+      var lock=settle*settle*settle,fk=dt*60,dim=.06+.94*lock; /* dots in flight stay faint, so they never cross text brightly */
       for(i=0;i<act;i++){
         ts=1;th=0;ta=1;snap=false;fn(i,t);var o=i*5;
         if(i>=from){D[o]=tx;D[o+1]=ty;D[o+2]=ts*size1;D[o+3]=th;D[o+4]=0;}
