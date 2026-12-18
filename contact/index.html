@@ -273,7 +273,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:.5px;line-height:.9
 .budget label:hover{color:#fff;border-color:rgba(255,75,58,.5)}
 .budget input:checked + label{border-color:var(--red-br);background:rgba(255,75,58,.12);color:#fff}
 .budget input:focus-visible + label{outline:2px solid var(--red-br);outline-offset:2px}
-.hp{position:absolute;left:-9999px}
+.hp{position:absolute;left:-9999px}.ts:empty{display:none}.ts{margin:0 0 12px}
 .submit{width:100%;justify-content:center;margin-top:6px;font-size:15px;padding:18px}
 .submit[disabled]{opacity:.6;pointer-events:none}
 .fine{font-size:12.5px;color:var(--grey);margin-top:14px;line-height:1.6;text-align:center}
@@ -550,6 +550,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:.5px;line-height:.9
           <div class="fg"><label for="fMsg">What's the biggest problem right now?</label><textarea id="fMsg" name="message" placeholder="Ads aren't converting, phone isn't ringing, too many no-shows..." required></textarea><span class="msg">A sentence or two helps me prepare.</span></div>
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="hidden" name="_subject" value="New lead from precisiondigitalm.com">
+          <div id="tsBox" class="ts"></div>
           <button class="btn btn-r submit" type="submit" id="fSubmit">Send it to Aamir <span class="arr">→</span></button>
           <p class="fine">No spam and no sales sequences. Just a real reply from a real person. See our <a href="/privacy/" style="color:inherit;text-decoration:underline">privacy policy</a>.</p>
         </form>
@@ -689,6 +690,16 @@ h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:.5px;line-height:.9
   function check(el){var fg=el.closest('.fg'),ok=el.type==='email'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()):el.value.trim()!=='';fg.classList.toggle('err',!ok);return ok;}
   var req=[].slice.call(form.querySelectorAll('[required]'));
   req.forEach(function(el){el.addEventListener('blur',function(){if(el.value)check(el);});el.addEventListener('input',function(){if(el.closest('.fg').classList.contains('err'))check(el);});});
+  /* Friday 18 December 2026 (Aamir's yes): spam guard. Bots sent leads #21 to #26. Sophia tags spam "SPAM? " and still
+     alerts, so nothing is ever dropped. 1) Time from the form appearing to the send (under 4 seconds counts as spam).
+     2) Cloudflare Turnstile, loaded only when the form comes near or is touched; Sophia checks the token on her side. */
+  var T0=Date.now(),TS_KEY='',tsId=null,tsOn=false;
+  function tsStart(){if(!TS_KEY||tsOn)return;tsOn=true;window.pdmTs=function(){try{tsId=turnstile.render('#tsBox',{sitekey:TS_KEY,appearance:'interaction-only',action:'contact'});}catch(x){}};var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=pdmTs';s.async=true;s.defer=true;document.head.appendChild(s);}
+  form.addEventListener('focusin',tsStart);
+  if('IntersectionObserver' in window){var tsIo=new IntersectionObserver(function(en){for(var i=0;i<en.length;i++)if(en[i].isIntersecting){tsIo.disconnect();tsStart();}},{rootMargin:'400px'});tsIo.observe(form);}else tsStart();
+  function tsToken(){try{return(window.turnstile&&tsId!==null&&turnstile.getResponse(tsId))||'';}catch(x){return'';}}
+  /* Wait up to 4 seconds for the token, then send anyway: a blocked Cloudflare must never stop a real lead. */
+  function withToken(cb){var w=0;(function tick(){var t=tsToken();if(t||!tsOn||w>=4000)return cb(t);w+=250;setTimeout(tick,250);})();}
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var bad=req.filter(function(el){return !check(el);});
@@ -697,17 +708,21 @@ h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:.5px;line-height:.9
     document.getElementById('doneName').textContent=first;
     btn.disabled=true;btn.firstChild.textContent='Sending ';
     /* Monday 14 December 2026: the hidden anti-spam box filled means Formspree drops it silently, so no Lead or generate_lead (same rule as /local-seo/). */
-    var hp=form.querySelector('[name="_gotcha"]'),JUNK=!!(hp&&hp.value.trim());
+    var hp=form.querySelector('[name="_gotcha"]'),ms=Date.now()-T0,JUNK=!!(hp&&hp.value.trim())||ms<4000;
     function ok(){try{if(window.gtag&&!DEMO&&!JUNK)gtag('event','generate_lead',{send_to:'G-YFP047KDBH',form_name:'contact'});}catch(x){}try{/* Meta Lead on a real contact form submit, once (Tuesday 8 December 2026: this form sent no Lead before). */if(window.fbq&&!DEMO&&!JUNK&&!form.dataset.lead){form.dataset.lead='1';fbq('track','Lead',{content_name:'Contact form'},{eventID:'lead.'+Date.now()+'.'+Math.random().toString(36).slice(2,10)});}}catch(x){}panel.classList.add('sent');panel.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});}
     if(DEMO){setTimeout(ok,700);return;}
     /* Monday 14 December 2026: post to Formspree and to Sophia (lead alarm); either one succeeding counts. */
     var SOPHIA_LEAD_URL='https://sophia-production-e70f.up.railway.app/lead';
-    var fd=new FormData(form),data={};fd.forEach(function(v,k){data[k]=v;});data.form='contact';
+    withToken(function(tok){
+    if(tsOn&&!tok)JUNK=true;
+    var fd=new FormData(form),data={};fd.delete('cf-turnstile-response');fd.forEach(function(v,k){data[k]=v;});data.form='contact';
+    data['cf-turnstile-response']=tok;data._elapsed_ms=String(ms);
     function good(r){if(!r.ok)throw 0;return true;}
     var sends=[fetch(form.action,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(good),
                fetch(SOPHIA_LEAD_URL,{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'application/json'},keepalive:true}).then(good)];
     var left=sends.length,done=false;
     sends.forEach(function(p){p.then(function(){if(!done){done=true;ok();}},function(){if(--left===0&&!done){btn.disabled=false;btn.firstChild.textContent='Try again ';alert('Something went wrong sending your message. Please text (630) 246-1901.');}});});
+    });
   });
 })();
 </script>
