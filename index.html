@@ -937,6 +937,7 @@ a.chip{text-decoration:none;display:inline-block}
   var $=function(q){return document.querySelector(q);};
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var phone=window.matchMedia('(max-width: 820px), (hover: none)').matches;
+  var phoneStill=phone&&!still; /* phones never start the live 3D: computers only */
   var W=0,H=0,docH=0,TAU=Math.PI*2;
   function clamp(v,a,b){return v<a?a:v>b?b:v;}
   function mix(a,b,k){return a+(b-a)*k;}
@@ -1128,14 +1129,14 @@ a.chip{text-decoration:none;display:inline-block}
   var pic=null,img=null;
   function picture(){ /* drawn on a canvas, so it never counts as the page's main image */
     var s=SLOT.globe;if(!s){if(pic)pic.remove();pic=null;return;}
-    if(!img){img=new Image();img.onload=function(){if(!live&&!started)picture();};img.src='/assets/globe-still.webp';}
+    if(!img){img=new Image();img.onload=function(){if(!live&&(!started||phoneStill))picture();};img.src='/assets/globe-still.webp';}
     if(!img.complete||!img.naturalWidth)return;
     if(!pic){pic=document.createElement('canvas');host.appendChild(pic);}
     var q=Math.min(s.w,s.h)*.86*1.25,l=s.x-q/2,w=Math.min(q,W-l),k=img.naturalWidth/q;pic.width=w*k;pic.height=img.naturalHeight;pic.getContext('2d').drawImage(img,0,0);
     pic.style.cssText='position:absolute;left:'+l+'px;top:'+(s.y-q/2)+'px;width:'+w+'px;height:'+q+'px';}
-  function stillMode(){
-    ORDER.forEach(function(k){if(!SLOT[k]||stills[k])return;var c=stills[k]=document.createElement('canvas');c.setAttribute('data-still',k);c.style.cssText='position:absolute;left:0;top:'+(SLOT[k].y-SLOT[k].h/2)+'px;width:10px;height:'+SLOT[k].h+'px';host.appendChild(c);});
-    if(pic){pic.remove();pic=null;}
+  function stillMode(){ /* on a phone the globe stays the picture; the other scenes get one still drawing each */
+    ORDER.forEach(function(k){if(!SLOT[k]||stills[k]||(phoneStill&&k==='globe'))return;var c=stills[k]=document.createElement('canvas');c.setAttribute('data-still',k);c.style.cssText='position:absolute;left:0;top:'+(SLOT[k].y-SLOT[k].h/2)+'px;width:10px;height:'+SLOT[k].h+'px';host.appendChild(c);});
+    if(pic&&!phoneStill){pic.remove();pic=null;}
     if(io)io.disconnect();
     io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);drawStill(e.target.getAttribute('data-still'));}});},{rootMargin:'300px 0px'});
     ORDER.forEach(function(k){if(!stills[k])return;if(!SLOT[k]){stills[k].remove();delete stills[k];return;}stills[k].style.top=(SLOT[k].y-SLOT[k].h/2)+'px';io.observe(stills[k]);});
@@ -1220,12 +1221,12 @@ a.chip{text-decoration:none;display:inline-block}
     window.addEventListener('scroll',wake,{passive:true});document.addEventListener('visibilitychange',wake);
     window.PDM.setRoute&&window.PDM.setRoute(0);wake();setTimeout(dropStills,250);
   }
-  var remeasured=function(){if(pic)picture();else if(Object.keys(stills).length)stillMode();};
+  var remeasured=function(){if(pic)picture();if(Object.keys(stills).length)stillMode();};
 
   /* ---------- start ---------- */
   var EV=['pointermove','pointerdown','touchstart','scroll','keydown','wheel'],started=false;
   function idle(f,ms){if('requestIdleCallback' in window)requestIdleCallback(f,{timeout:ms});else setTimeout(f,50);}
-  function go(){if(started)return;started=true;EV.forEach(function(e){window.removeEventListener(e,go);});var r=function(){idle(function(){boot();},phone?4000:600);};if(phone&&!still)setTimeout(r,1500);else r();}
+  function go(){if(started)return;started=true;EV.forEach(function(e){window.removeEventListener(e,go);});var r=function(){idle(function(){if(phoneStill)stillMode();else boot();},phone?4000:600);};if(phone&&!still)setTimeout(r,1500);else r();}
   function arm(){
     idle(function(){measure();
       if(phone&&!still)picture(); /* phones: a small picture of the globe until the first scroll or tap */
